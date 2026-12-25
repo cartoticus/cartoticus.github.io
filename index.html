@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Cartoticus projects</title>
-<meta name="claude:search" content="An illustrated hub page linking to fifteen websites and apps on GitHub. Objects on a drawn shelf open each live site, and cards below show a screenshot, a short description and a link to the code. Also called a project directory, portfolio or link page.">
-<meta name="description" content="Fifteen sites and apps by cartoticus, with links to each live page and its code.">
+<meta name="claude:search" content="An illustrated hub page linking to sixteen websites and apps on GitHub. Objects on a drawn shelf open each live site, and cards below show a screenshot, a short description and a link to the code. Also called a project directory, portfolio or link page.">
+<meta name="description" content="Sixteen sites and apps by cartoticus, with links to each live page and its code.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7b733'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%238a1538'/%3E%3Cg fill='%233d0618'%3E%3Ccircle cx='29' cy='23' r='3'/%3E%3Ccircle cx='38' cy='23' r='3'/%3E%3Ccircle cx='34' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
@@ -21,7 +21,7 @@ background:repeating-linear-gradient(transparent 0 calc(var(--h) - 48px),var(--w
 #shelf>*{display:grid;grid-template-rows:1fr 36px;height:calc(var(--h) - 12px);text-align:center;text-decoration:none;color:#fff;font-weight:500;font-size:14px;line-height:1.1}
 #shelf svg{align-self:end;justify-self:center;height:118px;max-width:100%;overflow:visible;transition:transform .2s;transform-origin:50% 100%}
 #shelf a:hover svg{transform:scale(1.1) rotate(-2deg)}#shelf span{align-self:center;padding-inline:3px}
-#shelf a:focus-visible{outline-color:var(--ink);outline-offset:-4px}
+#shelf .deco{display:none}#shelf a:focus-visible{outline-color:var(--ink);outline-offset:-4px}
 section{padding-block:clamp(28px,4vw,48px)}section+section{padding-top:0}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 18px;font-weight:700}
 .grid{display:grid;gap:28px 22px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
@@ -33,10 +33,10 @@ article p{margin:0;color:var(--soft);flex:1}
 .go{display:flex;flex-wrap:wrap;column-gap:20px}.go a{padding-block:10px;min-height:44px;font-weight:500}
 footer{background:#8a1538;color:#fff;padding-block:28px}footer a{color:#ffd36b;font-weight:500;display:inline-block;padding-block:10px}
 @media(max-width:1000px){.grid{--n:2!important}.three{--n:3!important}}
-@media(max-width:620px){.grid,.three{--n:1!important}#shelf{--h:150px;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}#shelf>*{font-size:13px}#shelf svg{height:84px}#shelf .deco{grid-column:span 3}}
+@media(max-width:620px){.grid,.three{--n:1!important}#shelf{--h:150px;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}#shelf>*{font-size:13px}#shelf svg{height:84px}#shelf .deco{display:grid;grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><h1>Cartoticus projects</h1><p>Fifteen sites and apps. Tap anything on the shelf to open it, or scroll for screenshots and code.</p></div>
+<header><div class="in"><h1>Cartoticus projects</h1><p>Sixteen sites and apps. Tap anything on the shelf to open it, or scroll for screenshots and code.</p></div>
 <nav id="shelf" aria-label="Projects on the shelf"></nav></header>
 <main class="in" id="list"></main>
 <footer><div class="in"><a href="https://github.com/cartoticus">All public code on GitHub: github.com/cartoticus</a></div></footer>
@@ -50,10 +50,11 @@ const groups=[
 ['WooServLandingPage','Monument Bowling Hub','One front door to the team site, the lessons and the score tracker, at wooserv.tech.','sign','https://wooserv.tech/'],
 ['KingpinAcademy','Kingpin Academy','Learn to bowl, from your first frame to league night.','ball'],
 ['strikebook','Strikebook','Score games by tapping pins, then see your stats and spares. Works offline.','score']]],
-['Learning',3,[
+['Learning',4,[
 ['photography-lessons','Photography lessons','A hands-on course with projects to shoot, quizzes and a notebook.','camera'],
 ['volta','VOLTA','Learn electrical basics and car wiring by measuring simulated circuits.','meter'],
-['aegis','AEGIS','Cybersecurity study range with lessons, trainers and quizzes for the ISC2 CC exam.','shield']]],
+['aegis','AEGIS','Cybersecurity study range with lessons, trainers and quizzes for the ISC2 CC exam.','shield'],
+['rc-car-workshop','RC car workshop','Build your own electric RC car, with a parts budget, gearing and battery calculators, and a notebook.','rc']]],
 ['Games and leagues',3,[
 ['BerkshireLeasureLeague','Berkshire Leisure League','Weekly standings, rules and sign-up for a nine-hole golf league.','golf'],
 ['Cricket-Scoreboard','Cricket Scoreboard','Darts scoring for quick games, league matches and team nights.','dart'],
@@ -66,7 +67,9 @@ const groups=[
 ['opticalqueue','Optical Queue','A first try at tracking jobs in an optical shop, from 2019.',''],
 ['.github.io','My Blog','A blog template from 2019, still with its sample posts.','']]]];
 const pin=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-78c-9 0-12 8-10 17 2 8 1 12-4 21-7 13-6 28 2 40h24c8-12 9-27 2-40-5-9-6-13-4-21 2-9-1-17-10-17z" fill="#fff8ef"/><path d="M2-78c8 1 10 9 8 17-2 8-1 12 4 21 7 13 6 28-2 40H3c8-14 8-28 3-40-4-10-6-16-4-38z" fill="#e3cfc6"/><path d="M-10-58h20l1 5h-22zM-9-49H9l2 5h-22z" fill="#c8102e"/></g>`;
+const wheel=x=>`<circle cx="${x}" cy="97" r="22" fill="#1d1a20"/><circle cx="${x}" cy="97" r="17" fill="none" stroke="#3a3340" stroke-width="4" stroke-dasharray="6 5"/><circle cx="${x}" cy="97" r="11" fill="#ffd36b"/><circle cx="${x}" cy="97" r="4" fill="#8f4a22"/>`;
 const art={
+rc:`<path d="M34 52 22 6" stroke="#1d1a20" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#ffd36b"/><path d="M0 38h30v8H0z" fill="#1d1a20"/><path d="m10 46 8 20h8l-6-20z" fill="#3a3340"/><path d="M8 66 30 62 46 42h26l18 22 26 8v18H8z" fill="#e0401f"/><path d="M8 80h108v12H8z" fill="#a32a10"/><path d="m40 62 11-13h18l12 13z" fill="#cfe6ff"/><path d="M59 49h5v13h-5z" fill="#e0401f"/><path d="M88 72h26" stroke="#fff8ef" stroke-width="5"/><path d="M20 92h80v6H20z" fill="#2a2430"/>${wheel(28)}${wheel(94)}`,
 pins:pin(30,118,1.15)+pin(90,118,1.15)+pin(60,120,1.4),
 sign:`<path d="M54 60h12v60H54z" fill="#5b2a18"/><path d="M61 60h5v60h-5z" fill="#3d1a0e"/><path d="M10 14h84l18 17-18 17H10z" fill="#8a1538"/><path d="M10 40h92l-8 8H10z" fill="#5f0c25"/><path d="M110 56H34L18 71l16 15h76z" fill="#fff8ef"/><path d="M26 79h84v7H34z" fill="#e3cfc6"/><path d="M24 31h48M46 71h48" stroke="#ffd36b" stroke-width="6" stroke-linecap="round"/><path d="M46 71h48" stroke="#8a1538" stroke-width="6" stroke-linecap="round"/>`,
 ball:`<circle cx="60" cy="68" r="51" fill="#1d4f9c"/><path d="M101 38a51 51 0 1 1-78 65c36 16 78-8 78-65z" fill="#123567"/><path d="M22 52c6-14 16-22 28-25" stroke="#7fb0f0" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#0a1f40"><circle cx="58" cy="46" r="7"/><circle cx="78" cy="50" r="7"/><ellipse cx="63" cy="70" rx="8" ry="9"/></g>`,
