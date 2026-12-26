@@ -5,6 +5,15 @@
 <meta name="description" content="Eighteen sites and apps by cartoticus, with links to each live page and its code.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7b733'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%238a1538'/%3E%3Cg fill='%233d0618'%3E%3Ccircle cx='29' cy='23' r='3'/%3E%3Ccircle cx='38' cy='23' r='3'/%3E%3Ccircle cx='34' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Projects">
+<meta name="theme-color" content="#f7b733" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#3a1a3e" media="(prefers-color-scheme:dark)">
+<script>
+/* The installed app covers only /index.html, so the other sites here can still be installed as their own apps. */
+if(location.pathname==='/')history.replaceState(null,'','/index.html'+location.search+location.hash);
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--wall:light-dark(#f7b733,#3a1a3e);--glow:light-dark(#ffd36b,#5a2a58);--bg:light-dark(#fff,#1f0f24);--ink:light-dark(#2a1020,#fbeedd);--soft:light-dark(#6a5060,#cdb4c6);--link:light-dark(#8a1538,#ffc552);--line:light-dark(#eadfe3,#4a2c50);--wood:light-dark(#8f4a22,#6d3a26);--edge:light-dark(#6b3315,#4a2418);--tag:light-dark(#2a1020,#fbeedd)}
@@ -16,6 +25,8 @@ a{color:var(--link)}a:focus-visible{outline:3px solid var(--link);outline-offset
 header{background:radial-gradient(circle at 25% 0,var(--glow),transparent 60%),var(--wall);padding-top:clamp(28px,4vw,52px)}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
 header p{margin:0 0 8px;font-size:17px;max-width:52ch}
+#install{font:inherit;font-weight:700;min-height:44px;margin:6px 0 12px;padding:8px 20px;border:0;border-radius:22px;background:#8a1538;color:#fff;cursor:pointer}
+#install:hover{background:#6d0f2b}#install:focus-visible{outline:3px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
 #shelf{--h:188px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:var(--h);
 background:repeating-linear-gradient(transparent 0 calc(var(--h) - 48px),var(--wood) calc(var(--h) - 48px) calc(var(--h) - 12px),var(--edge) calc(var(--h) - 12px) calc(var(--h) - 6px),#0002 calc(var(--h) - 6px) var(--h));margin-inline:calc(50% - 50vw);padding-inline:max(16px,calc(50vw - 590px))}
 #shelf>*{display:grid;grid-template-rows:1fr 36px;height:calc(var(--h) - 12px);text-align:center;text-decoration:none;color:#fff;font-weight:500;font-size:14px;line-height:1.1}
@@ -36,7 +47,9 @@ footer{background:#8a1538;color:#fff;padding-block:28px}footer a{color:#ffd36b;f
 @media(max-width:620px){.grid,.three{--n:1!important}#shelf{--h:150px;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}#shelf>*{font-size:13px}#shelf svg{height:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><h1>Cartoticus projects</h1><p>Eighteen sites and apps. Tap anything on the shelf to open it, or scroll for screenshots and code.</p></div>
+<header><div class="in"><h1>Cartoticus projects</h1><p>Eighteen sites and apps. Tap anything on the shelf to open it, or scroll for screenshots and code.</p>
+<button id="install" type="button" hidden>Install as an app</button>
+<p id="ios" hidden><b>Keep this on your Home Screen:</b> tap Share, then Add to Home Screen.</p></div>
 <nav id="shelf" aria-label="Projects on the shelf"></nav></header>
 <main class="in" id="list"></main>
 <footer><div class="in"><a href="https://github.com/cartoticus">All public code on GitHub: github.com/cartoticus</a></div></footer>
@@ -94,5 +107,26 @@ const url=p=>p[4]||`https://cartoticus.github.io/${p[0]}/`;
 const all=groups.flatMap(g=>g[2]);
 shelf.innerHTML=all.filter(p=>p[3]).map(p=>`<a href="${url(p)}"><svg viewBox="0 0 120 120" aria-hidden="true">${art[p[3]]}</svg><span>${esc(p[1].replace('Leisure ','').replace('Monument Bowling Hub','Bowling Hub'))}</span></a>`).join('')+deco;
 list.innerHTML=groups.map(([t,n,ps])=>`<section><h2>${t}</h2><div class="grid${n==3?' three':''}" style="--n:${n}">${ps.map(p=>`<article><a href="${url(p)}" tabindex="-1" aria-hidden="true"><img src="shots/${p[5]||p[0].replace(/^\./,'dot-')}.jpg" alt="" width="880" height="550" loading="lazy"></a><h3><a href="${url(p)}">${esc(p[1])}</a></h3><p>${esc(p[2])}</p><div class="go"><a href="${url(p)}" aria-label="Open ${esc(p[1])}">Open site</a><a href="https://github.com/cartoticus/${p[0]}" aria-label="Code for ${esc(p[1])}">Code</a></div></article>`).join('')}</div></section>`).join('');
+}
+</script>
+<script>
+{
+/* Install as an app. Browsers that can install it send beforeinstallprompt; iPhone and iPad need the Share menu. */
+const button=document.getElementById('install'),installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let offer;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;button.hidden=false});
+addEventListener('appinstalled',()=>{button.hidden=true});
+button.onclick=async()=>{if(!offer)return;const o=offer;offer=null;button.hidden=true;await o.prompt()};
+document.getElementById('ios').hidden=installed||!('standalone' in navigator)||!navigator.maxTouchPoints;
+/* Offline copy. Another site at this address may clear shared storage, so the app refills what is missing. */
+if('serviceWorker' in navigator)addEventListener('load',async()=>{
+try{
+await navigator.serviceWorker.register('/sw.js',{scope:'/index.html'});
+if(!installed)return;
+const cache=await caches.open('projects-hub-v1');
+for(const f of ['/index.html','/manifest.webmanifest','/icons/icon-192.png',...[...document.querySelectorAll('#list img')].map(i=>i.src)])
+if(!await cache.match(f))await cache.add(f).catch(()=>{});
+}catch(e){console.warn('Offline copy not saved',e)}
+});
 }
 </script></body></html>
