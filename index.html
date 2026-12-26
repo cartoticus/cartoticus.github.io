@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Cartoticus projects</title>
-<meta name="claude:search" content="An illustrated hub page linking to seventeen websites and apps on GitHub. Objects on a drawn shelf open each live site, and cards below show a screenshot, a short description and a link to the code. Also called a project directory, portfolio or link page.">
-<meta name="description" content="Seventeen sites and apps by cartoticus, with links to each live page and its code.">
+<meta name="claude:search" content="An illustrated hub page linking to eighteen websites and apps on GitHub. Objects on a drawn shelf open each live site, and cards below show a screenshot, a short description and a link to the code. Also called a project directory, portfolio or link page.">
+<meta name="description" content="Eighteen sites and apps by cartoticus, with links to each live page and its code.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7b733'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%238a1538'/%3E%3Cg fill='%233d0618'%3E%3Ccircle cx='29' cy='23' r='3'/%3E%3Ccircle cx='38' cy='23' r='3'/%3E%3Ccircle cx='34' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
@@ -36,14 +36,15 @@ footer{background:#8a1538;color:#fff;padding-block:28px}footer a{color:#ffd36b;f
 @media(max-width:620px){.grid,.three{--n:1!important}#shelf{--h:150px;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}#shelf>*{font-size:13px}#shelf svg{height:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><h1>Cartoticus projects</h1><p>Seventeen sites and apps. Tap anything on the shelf to open it, or scroll for screenshots and code.</p></div>
+<header><div class="in"><h1>Cartoticus projects</h1><p>Eighteen sites and apps. Tap anything on the shelf to open it, or scroll for screenshots and code.</p></div>
 <nav id="shelf" aria-label="Projects on the shelf"></nav></header>
 <main class="in" id="list"></main>
 <footer><div class="in"><a href="https://github.com/cartoticus">All public code on GitHub: github.com/cartoticus</a></div></footer>
 <script>
 {
 /* To add a project: add a line to a group below and put an 880x550 screenshot in shots/<repo>.jpg.
-   [repo, name, description, art key for the shelf ('' = not on the shelf), site address if not the usual one] */
+   [repo, name, description, art key for the shelf ('' = not on the shelf), site address if not the usual one,
+    screenshot name if not the repo's] */
 const groups=[
 ['Bowling',4,[
 ['MonumentBowling','Monument Bowling','High school team site with the season schedule, standings and roster sign-up.','pins'],
@@ -62,6 +63,7 @@ const groups=[
 ['Home and office',4,[
 ['Tank-Manager','Tank Manager','Aquarium care calendar with water tests and what to do next.','tank'],
 ['frame-calendar-site','Frame Calendar','Home page and privacy policy for a digital picture-frame calendar app.','frame'],
+['frame-calendar-site','Frame Companion','Phone app for the calendar frame: weather, games, holidays, fishing, workouts and notes to the frame.','phone','https://cartoticus.github.io/frame-calendar-site/fishing/','frame-companion'],
 ['BECOrderTracker','Supply Orders','Tracks office supplies, what is due and what is on order.','box'],
 ['ledgerline-books','Ledgerline Bookkeeping','Website for a remote bookkeeping service, with pricing, quote requests and a client portal.','ledger']]],
 ['Early experiments',2,[
@@ -83,6 +85,7 @@ golf:`<ellipse cx="60" cy="112" rx="56" ry="13" fill="#3f8f3c"/><path d="M4 112a
 dart:`<circle cx="60" cy="66" r="54" fill="#1d1a20"/><circle cx="60" cy="66" r="43" fill="#f3e3c3"/><g fill="none" stroke="#1d1a20" stroke-width="43" stroke-dasharray="6.75 6.75"><circle cx="60" cy="66" r="21.5"/></g><g fill="none" stroke-width="5"><circle cx="60" cy="66" r="41" stroke="#c8102e"/><circle cx="60" cy="66" r="25" stroke="#1f8a4c"/></g><circle cx="60" cy="66" r="9" fill="#1f8a4c"/><circle cx="60" cy="66" r="4" fill="#c8102e"/><path d="M62 64 92 34" stroke="#d9dbe2" stroke-width="5" stroke-linecap="round"/><path d="m88 38 4-20 12-10v14h14l-10 12z" fill="#2f7fd6"/>`,
 die:`<path d="m60 14 50 24-50 25L10 38z" fill="#fff8ef"/><path d="M10 38v55l50 26V63z" fill="#ecd9cc"/><path d="M110 38v55l-50 26V63z" fill="#cdb1a6"/><ellipse cx="60" cy="38" rx="10" ry="5" fill="#c8102e"/><g fill="#157a43"><ellipse cx="24" cy="62" rx="5" ry="7"/><ellipse cx="46" cy="98" rx="5" ry="7"/><ellipse cx="35" cy="80" rx="5" ry="7"/></g><g fill="#c8102e"><ellipse cx="74" cy="74" rx="5" ry="7"/><ellipse cx="96" cy="63" rx="5" ry="7"/><ellipse cx="74" cy="100" rx="5" ry="7"/><ellipse cx="96" cy="89" rx="5" ry="7"/></g>`,
 tank:`<rect x="2" y="22" width="116" height="97" rx="5" fill="#d9f2f7"/><path d="M6 36h108v79H6z" fill="#3fb0cf"/><path d="M6 72h108v43H6z" fill="#2590b5"/><path d="M6 104c30-8 70 4 108-4v15H6z" fill="#e8c27a"/><path d="M22 104c-8-18 8-26 0-46M34 104c8-14-4-22 4-34" stroke="#1f7a3d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M58 68c10-14 28-12 36 0-8 12-26 14-36 0l-12-10v20z" fill="#ff7a2f"/><path d="M58 68c10 10 26 10 36 0-8 12-26 14-36 0z" fill="#d4551a"/><circle cx="85" cy="65" r="3" fill="#2a1020"/><circle cx="100" cy="54" r="3" fill="#d9f2f7"/><circle cx="104" cy="44" r="4" fill="#d9f2f7"/><path d="M0 14h120v10H0z" fill="#2a2430"/>`,
+phone:`<rect x="30" y="4" width="60" height="115" rx="10" fill="#1d1a20"/><path d="M80 4a10 10 0 0 1 10 10v95a10 10 0 0 1-10 10h-6V4z" fill="#0d0b10"/><rect x="36" y="16" width="48" height="90" rx="3" fill="#0f1720"/><rect x="40" y="21" width="40" height="25" rx="3" fill="#fff8ef"/><path d="M40 21h40v7H40z" fill="#c8102e"/><g fill="#1d1a20"><rect x="44" y="32" width="5" height="4"/><rect x="52" y="32" width="5" height="4"/><rect x="60" y="32" width="5" height="4"/><rect x="68" y="32" width="5" height="4"/><rect x="44" y="39" width="5" height="4"/><rect x="52" y="39" width="5" height="4"/></g><rect x="60" y="39" width="5" height="4" fill="#c8102e"/><rect x="40" y="51" width="40" height="22" rx="3" fill="#3fb0cf"/><circle cx="50" cy="60" r="5" fill="#ffd36b"/><path d="M56 68c3-6 11-6 14 0-3 5-11 5-14 0l-5-4v8z" fill="#e0401f"/><rect x="40" y="78" width="40" height="22" rx="3" fill="#1f6b4a"/><path d="M45 86h22M45 93h14" stroke="#fff8ef" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="112" r="3" fill="#3a3340"/>`,
 frame:`<path d="m84 60 24 59H94L72 70z" fill="#4a2418"/><rect x="4" y="22" width="112" height="90" rx="4" fill="#5b2a18"/><path d="M4 104h112v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#3d1a0e"/><rect x="13" y="31" width="94" height="71" fill="#fff8ef"/><path d="M13 31h42v71H13z" fill="#8fd0e8"/><path d="m13 84 16-22 26 32v8H13z" fill="#4b6fb0"/><circle cx="42" cy="46" r="7" fill="#ffd36b"/><g fill="#d9c5bd">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${61+c*11}" y="${48+r*13}" width="8" height="9" rx="1"/>`).join('')).join('')}</g><path d="M61 37h41v6H61z" fill="#8a1538"/><rect x="83" y="61" width="8" height="9" rx="1" fill="#c8102e"/>`,
 box:`<path d="M8 48h104v71H8z" fill="#c98d4f"/><path d="M80 48h32v71H80z" fill="#a66f37"/><path d="M8 48 0 30h52l8 18zM112 48l8-18H68l-8 18z" fill="#e0aa6c"/><path d="M50 48h20v30H50z" fill="#f3e3c3"/><path d="M26 8h30v40H26z" fill="#fff"/><path d="M32 16h18M32 24h18M32 32h12" stroke="#2f7fd6" stroke-width="3"/><path d="M66 14h22v34H66z" fill="#2f7fd6"/><path d="M66 14h22v8H66z" fill="#174f91"/><path d="M20 98h26M20 107h18" stroke="#6b3f16" stroke-width="4"/>`};
 const deco=`<div class="deco" aria-hidden="true"><svg viewBox="0 0 130 120"><path d="M4 28h17v92H4z" fill="#23758a"/><path d="M21 14h14v106H21z" fill="#c8102e"/><path d="M35 34h19v86H35z" fill="#fff8ef"/><path d="M4 42h17M21 30h14M35 50h19" stroke="#ffd36b" stroke-width="5"/><path d="M92 84C64 78 62 50 68 36c18 6 26 24 24 48zM92 84c-6-32 4-54 12-66 12 20 8 48-12 66zM92 84c4-24 18-34 34-34 0 20-14 34-34 34z" fill="#3f8f3c"/><path d="M92 84c-4-20-14-36-24-48M92 84c10-20 14-40 12-66M92 84c10-16 20-26 34-34" stroke="#2a6b2c" stroke-width="3" fill="none"/><path d="M72 82h42l-6 38H78z" fill="#d4551a"/><path d="M98 82h16l-6 38H96z" fill="#a53d0e"/></svg><span></span></div>`;
@@ -90,6 +93,6 @@ const esc=s=>s.replace(/&/g,'&amp;');
 const url=p=>p[4]||`https://cartoticus.github.io/${p[0]}/`;
 const all=groups.flatMap(g=>g[2]);
 shelf.innerHTML=all.filter(p=>p[3]).map(p=>`<a href="${url(p)}"><svg viewBox="0 0 120 120" aria-hidden="true">${art[p[3]]}</svg><span>${esc(p[1].replace('Leisure ','').replace('Monument Bowling Hub','Bowling Hub'))}</span></a>`).join('')+deco;
-list.innerHTML=groups.map(([t,n,ps])=>`<section><h2>${t}</h2><div class="grid${n==3?' three':''}" style="--n:${n}">${ps.map(p=>`<article><a href="${url(p)}" tabindex="-1" aria-hidden="true"><img src="shots/${p[0].replace(/^\./,'dot-')}.jpg" alt="" width="880" height="550" loading="lazy"></a><h3><a href="${url(p)}">${esc(p[1])}</a></h3><p>${esc(p[2])}</p><div class="go"><a href="${url(p)}" aria-label="Open ${esc(p[1])}">Open site</a><a href="https://github.com/cartoticus/${p[0]}" aria-label="Code for ${esc(p[1])}">Code</a></div></article>`).join('')}</div></section>`).join('');
+list.innerHTML=groups.map(([t,n,ps])=>`<section><h2>${t}</h2><div class="grid${n==3?' three':''}" style="--n:${n}">${ps.map(p=>`<article><a href="${url(p)}" tabindex="-1" aria-hidden="true"><img src="shots/${p[5]||p[0].replace(/^\./,'dot-')}.jpg" alt="" width="880" height="550" loading="lazy"></a><h3><a href="${url(p)}">${esc(p[1])}</a></h3><p>${esc(p[2])}</p><div class="go"><a href="${url(p)}" aria-label="Open ${esc(p[1])}">Open site</a><a href="https://github.com/cartoticus/${p[0]}" aria-label="Code for ${esc(p[1])}">Code</a></div></article>`).join('')}</div></section>`).join('');
 }
 </script></body></html>
